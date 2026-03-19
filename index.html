@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bombay Bites – Street Food & Fast Eats</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #D4A847; --gold-light: #F0C96A;
+    --dark: #0E0B07; --dark2: #1A1508; --dark3: #251D0D; --dark4: #2F2410;
+    --cream: #F5EDD6; --text-muted: #A89060;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--cream); overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 2.5rem; background: rgba(14,11,7,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,168,71,0.15); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--gold); cursor: pointer; }
+  .nav-logo span { color: var(--cream); font-weight: 400; font-size: 0.8rem; display: block; letter-spacing: 0.15em; font-family: 'DM Sans', sans-serif; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--dark); border: none; padding: 0.5rem 1.4rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background 0.3s; }
+  .nav-cta:hover { background: var(--gold-light); }
+  .hamburger { display: none; background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 7rem 2rem 4rem; background: linear-gradient(160deg, #0E0B07 0%, #1A1208 40%, #221608 70%, #0E0B07 100%); }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(212,168,71,0.08) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(224,123,48,0.06) 0%, transparent 50%); }
+  .hero-pattern { position: absolute; inset: 0; opacity: 0.03; background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%); background-size: 20px 20px; }
+  .hero-content { position: relative; z-index: 2; max-width: 750px; text-align: center; animation: fadeUp 1s ease both; }
+  .hero-tag { display: inline-block; border: 1px solid rgba(212,168,71,0.4); color: var(--gold); font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; padding: 0.4rem 1.2rem; margin-bottom: 1.8rem; border-radius: 1px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 900; line-height: 1.05; color: var(--cream); }
+  .hero h1 em { font-style: italic; color: var(--gold); display: block; }
+  .hero-sub { font-size: 1rem; color: var(--text-muted); margin: 1.5rem auto 2.5rem; max-width: 480px; line-height: 1.7; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--dark); padding: 0.85rem 2rem; border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--cream); padding: 0.85rem 2rem; border: 1px solid rgba(245,237,214,0.3); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; gap: 2.5rem; justify-content: center; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(212,168,71,0.15); flex-wrap: wrap; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .stat-label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--cream); line-height: 1.2; margin-bottom: 1rem; }
+  .divider { width: 60px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); margin: 1.2rem 0 2.5rem; }
+
+  .menu-section { background: var(--dark2); }
+  .menu-tabs { display: flex; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(212,168,71,0.2); flex-wrap: wrap; }
+  .tab { padding: 0.7rem 1.5rem; background: none; border: none; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .menu-card { background: var(--dark3); border: 1px solid rgba(212,168,71,0.12); border-radius: 4px; padding: 1.4rem; display: flex; justify-content: space-between; align-items: flex-start; transition: all 0.3s; position: relative; overflow: hidden; }
+  .menu-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); opacity: 0; transition: opacity 0.3s; }
+  .menu-card:hover { border-color: rgba(212,168,71,0.3); transform: translateY(-2px); }
+  .menu-card:hover::before { opacity: 1; }
+  .menu-card-name { font-size: 1rem; font-weight: 500; color: var(--cream); margin-bottom: 0.4rem; }
+  .menu-card-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.7rem; }
+  .menu-badge { display: inline-block; font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 1px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; margin-right: 4px; }
+  .badge-veg { background: rgba(39,174,96,0.15); color: #2ecc71; border: 1px solid rgba(39,174,96,0.3); }
+  .badge-spicy { background: rgba(192,57,43,0.15); color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+  .badge-bestseller { background: rgba(212,168,71,0.15); color: var(--gold); border: 1px solid rgba(212,168,71,0.3); }
+  .menu-card-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); margin-left: 1rem; white-space: nowrap; }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .feature-item { padding: 1rem; background: var(--dark3); border: 1px solid rgba(212,168,71,0.12); border-radius: 3px; }
+  .feature-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .feature-title { font-size: 0.85rem; font-weight: 500; color: var(--cream); margin-bottom: 0.2rem; }
+  .feature-desc { font-size: 0.75rem; color: var(--text-muted); }
+  .about-visual { background: var(--dark3); border: 1px solid rgba(212,168,71,0.15); border-radius: 4px; padding: 2.5rem; text-align: center; position: relative; overflow: hidden; }
+  .about-visual-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(212,168,71,0.06) 0%, transparent 70%); }
+  .big-icon { font-size: 5rem; margin-bottom: 1rem; position: relative; }
+  .about-visual p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; position: relative; }
+  .about-visual strong { color: var(--gold); }
+
+  .order-section { background: var(--dark2); }
+  .order-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+  .info-icon { font-size: 1.2rem; min-width: 2rem; }
+  .info-label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.2rem; }
+  .info-value { font-size: 0.95rem; color: var(--cream); line-height: 1.6; }
+  .whatsapp-btn { display: inline-flex; align-items: center; gap: 0.7rem; background: #25D366; color: #fff; padding: 0.9rem 1.8rem; border-radius: 3px; border: none; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; margin-top: 1rem; text-decoration: none; }
+  .whatsapp-btn:hover { background: #20ba58; transform: translateY(-2px); }
+  .map-box { background: var(--dark4); border: 1px solid rgba(212,168,71,0.15); border-radius: 4px; height: 220px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; }
+  .map-box p { color: var(--text-muted); font-size: 0.85rem; }
+  .map-box small { font-size: 0.72rem; color: #6A5030; }
+  .delivery-note { margin-top: 1rem; padding: 1rem; background: var(--dark4); border: 1px solid rgba(212,168,71,0.12); border-radius: 3px; font-size: 0.82rem; color: var(--text-muted); }
+  .delivery-note strong { color: var(--cream); }
+
+  footer { background: var(--dark); border-top: 1px solid rgba(212,168,71,0.1); padding: 2rem; text-align: center; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--gold); margin-bottom: 0.5rem; }
+  footer p { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media(max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .about-grid, .order-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" id="secretLogo">Bombay Bites <span>Street Food & Fast Eats</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#order">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Est. 2018 · Kalyan, Maharashtra ✦</div>
+    <h1>Where Street Food<em>Meets Soul</em></h1>
+    <p class="hero-sub">Bold flavours, honest ingredients, and the warmth of Mumbai's streets — served fresh to families, couples & friends who love real food.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#order" class="btn-outline">Order on WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Dishes</div></div>
+      <div class="stat"><div class="stat-num">6yrs</div><div class="stat-label">Of Taste</div></div>
+      <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Guests</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-tag">✦ Our Menu</div>
+    <h2 class="section-title">Crafted With<br>Passion & Fire</h2>
+    <div class="divider"></div>
+    <div class="menu-tabs">
+      <button class="tab active" onclick="showTab('snacks',this)">Snacks</button>
+      <button class="tab" onclick="showTab('mains',this)">Mains</button>
+      <button class="tab" onclick="showTab('drinks',this)">Drinks</button>
+    </div>
+    <div class="menu-grid menu-panel active" id="tab-snacks">
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Vada Pav Special</div><div class="menu-card-desc">Crispy batata vada, soft pav, green chutney & dry garlic chutney</div><span class="menu-badge badge-veg">Veg</span> <span class="menu-badge badge-bestseller">⭐ Bestseller</span></div><div class="menu-card-price">₹40</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Pav Bhaji Loaded</div><div class="menu-card-desc">Spiced vegetable bhaji, butter pav, raw onion & lemon</div><span class="menu-badge badge-veg">Veg</span></div><div class="menu-card-price">₹90</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Misal Pav</div><div class="menu-card-desc">Spicy sprouted matki curry, farsan, raw onion & pav</div><span class="menu-badge badge-spicy">🌶 Spicy</span> <span class="menu-badge badge-bestseller">⭐ Bestseller</span></div><div class="menu-card-price">₹80</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Samosa Chaat</div><div class="menu-card-desc">Crispy samosa, chole, tamarind chutney, mint & sev</div><span class="menu-badge badge-veg">Veg</span></div><div class="menu-card-price">₹60</div></div>
+    </div>
+    <div class="menu-grid menu-panel" id="tab-mains">
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Chicken Frankie Roll</div><div class="menu-card-desc">Spiced chicken, egg, onions wrapped in thin roomali roti</div><span class="menu-badge badge-spicy">🌶 Spicy</span> <span class="menu-badge badge-bestseller">⭐ Bestseller</span></div><div class="menu-card-price">₹120</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Paneer Tikka Wrap</div><div class="menu-card-desc">Grilled paneer, mint chutney, onions in whole wheat roti</div><span class="menu-badge badge-veg">Veg</span></div><div class="menu-card-price">₹100</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Bombay Burger</div><div class="menu-card-desc">Aloo tikki / chicken patty, special sauce, cheese & veggies</div><span class="menu-badge badge-bestseller">⭐ Popular</span></div><div class="menu-card-price">₹110</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Egg Bhurji Pav</div><div class="menu-card-desc">Masala scrambled eggs with onion, tomato & green chilli</div><span class="menu-badge badge-spicy">🌶 Spicy</span></div><div class="menu-card-price">₹70</div></div>
+    </div>
+    <div class="menu-grid menu-panel" id="tab-drinks">
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Masala Chaas</div><div class="menu-card-desc">Chilled buttermilk with cumin, coriander & mint</div><span class="menu-badge badge-veg">Veg</span></div><div class="menu-card-price">₹30</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Sugarcane Juice</div><div class="menu-card-desc">Fresh pressed with ginger & lemon</div><span class="menu-badge badge-veg">Veg</span> <span class="menu-badge badge-bestseller">⭐ Fresh Daily</span></div><div class="menu-card-price">₹40</div></div>
+      <div class="menu-card"><div class="menu-card-info"><div class="menu-card-name">Cold Coffee</div><div class="menu-card-desc">Thick & creamy blended cold coffee with ice cream</div><span class="menu-badge badge-veg">Veg</span></div><div class="menu-card-price">₹60</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-tag">✦ Our Story</div>
+        <h2 class="section-title">Food Made With<br>Love & Fire</h2>
+        <div class="divider"></div>
+        <p>Born in the lanes of Kalyan, Bombay Bites started as a small corner stall with one dream — to bring Mumbai's iconic street flavours under one roof.</p>
+        <p>Every dish is made fresh, every ingredient is chosen with care, and every plate is served with the pride of generations of home cooking.</p>
+        <div class="about-features">
+          <div class="feature-item"><div class="feature-icon">🌿</div><div class="feature-title">Fresh Ingredients</div><div class="feature-desc">Sourced daily from local markets</div></div>
+          <div class="feature-item"><div class="feature-icon">👨‍🍳</div><div class="feature-title">Home Recipes</div><div class="feature-desc">Traditional family flavours</div></div>
+          <div class="feature-item"><div class="feature-icon">🏠</div><div class="feature-title">Family Friendly</div><div class="feature-desc">Welcoming space for all</div></div>
+          <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-title">Quick Service</div><div class="feature-desc">Fast without sacrificing taste</div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-visual-bg"></div>
+        <div class="big-icon">🍛</div>
+        <p><strong>"Aao, khao, aur khush ho jao."</strong><br><br>Come as strangers, leave as family. Our kitchen has fed thousands of happy souls — students, families, and couples — all united by great food.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="container">
+    <div class="section-tag">✦ Find Us & Order</div>
+    <h2 class="section-title">Come Visit or<br>Order Online</h2>
+    <div class="divider"></div>
+    <div class="order-grid">
+      <div>
+        <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Address</div><div class="info-value">Shop No. 5, Gandhi Chowk, Near Station Road, Kalyan (W), Maharashtra 421301</div></div></div>
+        <div class="info-item"><div class="info-icon">🕐</div><div><div class="info-label">Timings</div><div class="info-value">Mon – Sat: 11:00 AM – 11:00 PM<br>Sunday: 12:00 PM – 10:00 PM</div></div></div>
+        <div class="info-item"><div class="info-icon">📞</div><div><div class="info-label">Phone</div><div class="info-value">+91 98765 43210</div></div></div>
+        <a class="whatsapp-btn" href="https://wa.me/919876543210?text=Hi!%20I%20want%20to%20order%20from%20Bombay%20Bites" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order on WhatsApp
+        </a>
+      </div>
+      <div>
+        <div class="map-box"><span style="font-size:2rem">🗺️</span><p>Gandhi Chowk, Kalyan (W)</p><small>Near Kalyan Railway Station</small></div>
+        <div class="delivery-note">📦 <strong>Parcel & Home Delivery</strong> available within 3km. Call or WhatsApp to confirm!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Bombay Bites</div>
+  <p>Gandhi Chowk, Kalyan (W) · +91 98765 43210</p>
+  <p>© 2024 Bombay Bites. All rights reserved.</p>
+</footer>
+
+<script>
+  function showTab(name, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    if (links.style.display === 'flex') {
+      Object.assign(links.style, { flexDirection:'column', position:'absolute', top:'65px', left:'0', right:'0', background:'#0E0B07', padding:'1rem 2rem', zIndex:'99' });
+    }
+  }
+
+  // ✅ SECRET ADMIN ACCESS — click logo 5 times fast
+  let clickCount = 0;
+  let clickTimer;
+
+  document.getElementById('secretLogo').addEventListener('click', function () {
+    clickCount++;
+
+    clearTimeout(clickTimer);
+
+    if (clickCount >= 5) {
+      clickCount = 0;
+      document.body.style.transition = 'opacity 0.3s';
+      document.body.style.opacity = '0.5';
+      setTimeout(() => {
+        document.body.style.opacity = '1';
+        window.location.href = 'admin/Admin_index.html';  // ✅ links directly to admin panel
+      }, 400);
+    }
+
+    // Reset if clicks are too slow
+    clickTimer = setTimeout(() => {
+      clickCount = 0;
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>
